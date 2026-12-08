@@ -66,6 +66,7 @@ const EXISTING = {
   enigma: { enigma_io_sha256_v2: { profile: { created: true, name: 'Agente X', avatarType: 'icon', avatarValue: '🕵️' }, coins: 260, solvedCases: { 1: true }, purchasedItems: ['lens'], notes: { 1: 'x' }, theme: 'noir' } },
   'enigma-rede': { voidbreach_proto_zero_v3: { profile: { created: true, name: 'Ghost', avatarType: 'icon', avatarValue: '👾' }, coins: 480, solvedNodes: { 1: 'p1' }, unlockedHints: { 1: true }, purchasedItems: ['f1'], equippedFrame: 'f1', notes: { 1: 'x' }, theme: 'crimson', sig: 'SIG' } },
   'wordle-catholic': { verbum_catolico_ux_v4: { profile: { name: 'Peregrino', avatar: { type: 'icon', value: 'pomba' } }, coins: 50, stats: { played: 9, won: 6, streak: 2, maxStreak: 3 } } },
+  'battle-wordle': { bw_profile: { name: 'Luna', icon: '🌙', photo: null } },
 };
 const ser = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
 
@@ -276,4 +277,17 @@ test('enigma-rede: só troca o profile do v3 (sig intacta); sem v3 semeia pelo l
   assert.equal(run('enigma-rede', { storage: legacy }).store.voidbreach_proto_zero_v2, legacy.voidbreach_proto_zero_v2);
   const c = get(run('enigma-rede', { url: 'https://ederdandan.github.io/enigma-rede/#gc_profile=' + encode(HUB), storage: legacy }), 'voidbreach_proto_zero_v2');
   assert.equal(c.theme, 'arctic'); assert.equal(c.profile.name, 'Eder');
+});
+
+test('battle-wordle: merge nome/ícone/foto, sem tocar em stats/tema; semeia e pula o onboarding', () => {
+  const a = get(fromHub('battle-wordle'), 'bw_profile');
+  assert.deepEqual(a, { name: 'Eder', icon: '🦊', photo: null });
+  const b = get(fromHub('battle-wordle', { ...HUB, p: PHOTO }), 'bw_profile');
+  assert.deepEqual(b, { name: 'Eder', icon: '🦊', photo: PHOTO });
+  const c = get(seed('battle-wordle'), 'bw_profile');
+  assert.deepEqual(c, { name: 'Eder', icon: '🦊', photo: null });
+  const d = get(seed('battle-wordle', { ...HUB, e: undefined }), 'bw_profile');
+  assert.equal(d.icon, '🎮');
+  // Sem perfil no jogo e sem hub: nada é criado.
+  assert.equal(run('battle-wordle', { storage: {} }).store.bw_profile, undefined);
 });

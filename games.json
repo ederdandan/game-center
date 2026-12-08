@@ -180,6 +180,15 @@
       "category": "palavras",
       "color": "#6b2d1a",
       "desc": "Descubra a palavra do Catecismo em 6 tentativas."
+    },
+    {
+      "name": "Battle Wordle",
+      "slug": "battle-wordle",
+      "category": "palavras",
+      "image": "../battle-wordle/icon-512.png",
+      "color": "#f5ede0",
+      "desc": "Wordle em batalha até 4 jogadores, com temas, stickers e salas online.",
+      "online": true
     }
   ]
 }
