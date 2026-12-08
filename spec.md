@@ -201,13 +201,14 @@ game-center/
 | soroban | `soroban_mestre_profile_v1` | Igual ao bandit. |
 | wordle-catholic | `verbum_catolico_ux_v4` (`.profile`) | Avatar `{ type: 'image', value }` (foto ou emoji em SVG). |
 | battle-wordle | `bw_profile` | `{ name, icon, photo }`; emoji direto em `icon`, foto do hub em `photo`; sem flag de criado (perfil semeado já pula o onboarding). Stats (`bw_stats`) e tema (`bw_theme`) em chaves separadas, nunca tocados. |
+| battle-math | `bm_profile` | Igual ao battle-wordle: `{ name, icon, photo }`; stats (`bm_stats`) e tema (`bm_theme`) em chaves separadas, nunca tocados. |
 
 ---
 
 ## 6. Roadmap de Evolução (Próximos Passos)
 
 1. **Fase 1 — Entrega dos Arquivos Base de Produção:** ✅ Entregue com 3 modelos visuais para validação (1 · Arcade Lounge, 2 · Vitrine, 3 · Mesa de Jogos), trocáveis pelo seletor flutuante ou por `?modelo=N`. Depois da escolha, remover o seletor e o CSS dos modelos descartados. Ícones gerados por `tools/gen-icons.mjs`. A cada mudança no shell, subir `VERSION` em `sw.js`. Arquivos: `index.html`, `style.css`, `app.js`, `games.json`, `manifest.webmanifest` e `sw.js` finais para publicação em `https://ederdandan.github.io/game-center/`.
-2. **Fase 2 — Integração nos Repositórios dos Jogos:** ✅ Ponte SSO (5.4) na `main` dos 9 jogos originais (`adivinha`, `dobro`, `ludo`, `murdoku`, `olho-vivo`, `pife`, `snake`, `taco-chaos`, `trinca-oculta`). Lote 2 mergeado via PR: `bandit`, `hitori`, `kakuro`, `murdle`, `pacman`, `palavra-cruzada`, `soroban`, `wordle-catholic` (na `main`). `truco` direto na `main`. Lote 3 via PR: `git-flow-game`, `runaquest`. Lote 4 via PR: `enigma`. Lote 5 via PR: `enigma-rede`. `battle-wordle` direto na `main` (ponte + cache v3).
+2. **Fase 2 — Integração nos Repositórios dos Jogos:** ✅ Ponte SSO (5.4) na `main` dos 9 jogos originais (`adivinha`, `dobro`, `ludo`, `murdoku`, `olho-vivo`, `pife`, `snake`, `taco-chaos`, `trinca-oculta`). Lote 2 mergeado via PR: `bandit`, `hitori`, `kakuro`, `murdle`, `pacman`, `palavra-cruzada`, `soroban`, `wordle-catholic` (na `main`). `truco` direto na `main`. Lote 3 via PR: `git-flow-game`, `runaquest`. Lote 4 via PR: `enigma`. Lote 5 via PR: `enigma-rede`. `battle-wordle` direto na `main` (ponte + cache v3). `battle-math` direto na `main` (ponte + PWA v1).
 3. **Fase 3 — Assets Visuais:** Adicionar screenshots/capas reais na pasta `game-center/covers/` e ícones PWA (`icon-192.png` e `icon-512.png`).
 4. **Fase 4 — Melhorias Futuras (Opcional):**
    * Botão *"Voltar ao Game Center"* discreto dentro de cada jogo.

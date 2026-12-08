@@ -67,6 +67,7 @@ const EXISTING = {
   'enigma-rede': { voidbreach_proto_zero_v3: { profile: { created: true, name: 'Ghost', avatarType: 'icon', avatarValue: '👾' }, coins: 480, solvedNodes: { 1: 'p1' }, unlockedHints: { 1: true }, purchasedItems: ['f1'], equippedFrame: 'f1', notes: { 1: 'x' }, theme: 'crimson', sig: 'SIG' } },
   'wordle-catholic': { verbum_catolico_ux_v4: { profile: { name: 'Peregrino', avatar: { type: 'icon', value: 'pomba' } }, coins: 50, stats: { played: 9, won: 6, streak: 2, maxStreak: 3 } } },
   'battle-wordle': { bw_profile: { name: 'Luna', icon: '🌙', photo: null } },
+  'battle-math': { bm_profile: { name: 'Luna', icon: '🌙', photo: null } },
 };
 const ser = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
 
@@ -290,4 +291,18 @@ test('battle-wordle: merge nome/ícone/foto, sem tocar em stats/tema; semeia e p
   assert.equal(d.icon, '🎮');
   // Sem perfil no jogo e sem hub: nada é criado.
   assert.equal(run('battle-wordle', { storage: {} }).store.bw_profile, undefined);
+});
+
+test('battle-math: merge nome/ícone/foto, sem tocar em stats/tema; semeia e pula o onboarding', () => {
+  assert.equal(fromHub('battle-math').store.bw_profile, undefined); // chave errada não existe: o perfil é bm_profile
+  const p = get(fromHub('battle-math'), 'bm_profile');
+  assert.deepEqual(p, { name: 'Eder', icon: '🦊', photo: null });
+  const b = get(fromHub('battle-math', { ...HUB, p: PHOTO }), 'bm_profile');
+  assert.deepEqual(b, { name: 'Eder', icon: '🦊', photo: PHOTO });
+  const c = get(seed('battle-math'), 'bm_profile');
+  assert.deepEqual(c, { name: 'Eder', icon: '🦊', photo: null });
+  const d = get(seed('battle-math', { ...HUB, e: undefined }), 'bm_profile');
+  assert.equal(d.icon, '🎮');
+  // Sem perfil no jogo e sem hub: nada é criado.
+  assert.equal(run('battle-math', { storage: {} }).store.bm_profile, undefined);
 });

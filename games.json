@@ -189,6 +189,14 @@
       "color": "#f5ede0",
       "desc": "Wordle em batalha até 4 jogadores, com temas, stickers e salas online.",
       "online": true
+    },
+    {
+      "name": "Battle Matemática",
+      "slug": "battle-math",
+      "category": "logica",
+      "image": "../battle-math/icon-512.png",
+      "color": "#f5ede0",
+      "desc": "Monte sua equação secreta e descubra a do rival — quem descobrir primeiro ganha."
     }
   ]
 }
