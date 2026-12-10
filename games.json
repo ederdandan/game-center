@@ -52,6 +52,15 @@
       "online": true
     },
     {
+      "name": "5 Towers",
+      "slug": "5-towers",
+      "category": "cartas",
+      "image": "../5-towers/icon-512.png",
+      "color": "#2a170c",
+      "desc": "Leilão e construção de torres: arremate cartas, empilhe em ordem decrescente e feche com o telhado 0 — solo, local ou em sala online.",
+      "online": true
+    },
+    {
       "name": "Fuga da Cela",
       "slug": "bandit",
       "category": "cartas",

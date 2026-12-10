@@ -69,6 +69,7 @@ const EXISTING = {
   'battle-wordle': { bw_profile: { name: 'Luna', icon: '🌙', photo: null } },
   'battle-math': { bm_profile: { name: 'Luna', icon: '🌙', photo: null } },
   lhama: { lhama_oficial_profile_v3: { name: 'Lhameiro', avatarType: 'svg', avatarValue: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', coins: 250, theme: 'classico-oficial', easyRead: false, visualAid: true, equippedBack: 'back-style-oficial', equippedSkin: 'skin-chullo', equippedTitle: 'Novato da Lhama', unlockedItems: ['back-style-oficial', 'skin-chullo', 'Novato da Lhama'], stats: { played: 12, wins: 4, streak: 2, bestStreak: 3, knockouts: 1, zeroPointWins: 1 }, claimedAchievements: [] } },
+  '5-towers': { '5towers_guild_profile_v1': { name: 'Arquiteto', avatar: 'data:image/svg+xml;utf8,torre', coins: 150, theme: 'classico', unlockedCardbacks: ['classic'], equippedCardback: 'classic', unlockedFrames: ['frame-classic'], equippedFrame: 'frame-classic', unlockedMedals: [], lastBonusDate: '2026-12-10' } },
 };
 const ser = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
 
@@ -330,4 +331,24 @@ test('lhama: merge nome/avatar, sem tocar em moedas/stats; semeia padrões quand
   assert.equal(d.name, 'Eder'); assert.equal(d.coins, 150); assert.equal(d.theme, 'classico-oficial');
   assert.deepEqual(d.stats, { played: 0, wins: 0, streak: 0, bestStreak: 0, knockouts: 0, zeroPointWins: 0 });
   assert.equal(d.equippedTitle, 'Novato da Lhama');
+});
+test('5-towers: merge nome/avatar, sem tocar em moedas/tema/lojinha; semeia quando não há perfil', () => {
+  const a = get(fromHub('5-towers'), '5towers_guild_profile_v1');
+  assert.equal(a.name, 'Eder');
+  assert.ok(a.avatar.startsWith('data:image/svg+xml'));
+  assert.ok(a.avatar.includes(encodeURIComponent('🦊')));
+  assert.equal(a.coins, 150);
+  assert.equal(a.theme, 'classico');
+  assert.deepEqual(a.unlockedCardbacks, ['classic']);
+  assert.equal(a.equippedFrame, 'frame-classic');
+  const b = get(fromHub('5-towers', { ...HUB, p: PHOTO }), '5towers_guild_profile_v1');
+  assert.equal(b.avatar, PHOTO); assert.equal(b.coins, 150);
+  // Acesso direto com perfil próprio e hub salvo: nada muda.
+  const keep = get(run('5-towers', { storage: { ...ser(EXISTING['5-towers']), [HUB_KEY]: JSON.stringify(HUB) } }), '5towers_guild_profile_v1');
+  assert.deepEqual(keep, EXISTING['5-towers']['5towers_guild_profile_v1']);
+  // Sem perfil no jogo e sem hub: nada é criado.
+  assert.equal(run('5-towers', { storage: {} }).store['5towers_guild_profile_v1'], undefined);
+  // Vindo do hub sem perfil: semeia nome/avatar do hub.
+  const d = get(run('5-towers', { url: 'https://ederdandan.github.io/5-towers/#gc_profile=' + encode(HUB), storage: {} }), '5towers_guild_profile_v1');
+  assert.equal(d.name, 'Eder'); assert.ok(d.avatar.includes(encodeURIComponent('🦊')));
 });
