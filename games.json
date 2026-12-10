@@ -43,6 +43,15 @@
       "online": true
     },
     {
+      "name": "LHAMA",
+      "slug": "lhama",
+      "category": "cartas",
+      "image": "../lhama/icons/icon-512.png",
+      "color": "#e6007e",
+      "desc": "O jogo da Lhama: descarte 1 ou 2, fuja da Lhama de 10 pontos — solo, passa e joga ou sala online.",
+      "online": true
+    },
+    {
       "name": "Fuga da Cela",
       "slug": "bandit",
       "category": "cartas",

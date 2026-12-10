@@ -68,6 +68,7 @@ const EXISTING = {
   'wordle-catholic': { verbum_catolico_ux_v4: { profile: { name: 'Peregrino', avatar: { type: 'icon', value: 'pomba' } }, coins: 50, stats: { played: 9, won: 6, streak: 2, maxStreak: 3 } } },
   'battle-wordle': { bw_profile: { name: 'Luna', icon: '🌙', photo: null } },
   'battle-math': { bm_profile: { name: 'Luna', icon: '🌙', photo: null } },
+  lhama: { lhama_oficial_profile_v3: { name: 'Lhameiro', avatarType: 'svg', avatarValue: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', coins: 250, theme: 'classico-oficial', easyRead: false, visualAid: true, equippedBack: 'back-style-oficial', equippedSkin: 'skin-chullo', equippedTitle: 'Novato da Lhama', unlockedItems: ['back-style-oficial', 'skin-chullo', 'Novato da Lhama'], stats: { played: 12, wins: 4, streak: 2, bestStreak: 3, knockouts: 1, zeroPointWins: 1 }, claimedAchievements: [] } },
 };
 const ser = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
 
@@ -305,4 +306,28 @@ test('battle-math: merge nome/ícone/foto, sem tocar em stats/tema; semeia e pul
   assert.equal(d.icon, '🎮');
   // Sem perfil no jogo e sem hub: nada é criado.
   assert.equal(run('battle-math', { storage: {} }).store.bm_profile, undefined);
+});
+
+test('lhama: merge nome/avatar, sem tocar em moedas/stats; semeia padrões quando não há perfil', () => {
+  const a = get(fromHub('lhama'), 'lhama_oficial_profile_v3');
+  assert.equal(a.name, 'Eder');
+  assert.equal(a.avatarType, 'svg');
+  assert.ok(a.avatarValue.includes('🦊'));
+  assert.equal(a.coins, 250);
+  assert.equal(a.theme, 'classico-oficial');
+  assert.deepEqual(a.stats, { played: 12, wins: 4, streak: 2, bestStreak: 3, knockouts: 1, zeroPointWins: 1 });
+  assert.deepEqual(a.unlockedItems, ['back-style-oficial', 'skin-chullo', 'Novato da Lhama']);
+  assert.deepEqual(a.claimedAchievements, []);
+  const b = get(fromHub('lhama', { ...HUB, p: PHOTO }), 'lhama_oficial_profile_v3');
+  assert.equal(b.avatarType, 'img'); assert.equal(b.avatarValue, PHOTO); assert.equal(b.coins, 250);
+  // Acesso direto com perfil próprio e hub salvo: nada muda.
+  const keep = get(run('lhama', { storage: { ...ser(EXISTING.lhama), [HUB_KEY]: JSON.stringify(HUB) } }), 'lhama_oficial_profile_v3');
+  assert.deepEqual(keep, EXISTING.lhama.lhama_oficial_profile_v3);
+  // Sem perfil no jogo e sem hub: nada é criado.
+  assert.equal(run('lhama', { storage: {} }).store.lhama_oficial_profile_v3, undefined);
+  // Vindo do hub sem perfil: semeia os padrões com o nome/avatar do hub.
+  const d = get(run('lhama', { url: 'https://ederdandan.github.io/lhama/#gc_profile=' + encode(HUB), storage: {} }), 'lhama_oficial_profile_v3');
+  assert.equal(d.name, 'Eder'); assert.equal(d.coins, 150); assert.equal(d.theme, 'classico-oficial');
+  assert.deepEqual(d.stats, { played: 0, wins: 0, streak: 0, bestStreak: 0, knockouts: 0, zeroPointWins: 0 });
+  assert.equal(d.equippedTitle, 'Novato da Lhama');
 });

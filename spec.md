@@ -202,6 +202,7 @@ game-center/
 | wordle-catholic | `verbum_catolico_ux_v4` (`.profile`) | Avatar `{ type: 'image', value }` (foto ou emoji em SVG). |
 | battle-wordle | `bw_profile` | `{ name, icon, photo }`; emoji direto em `icon`, foto do hub em `photo`; sem flag de criado (perfil semeado já pula o onboarding). Stats (`bw_stats`) e tema (`bw_theme`) em chaves separadas, nunca tocados. |
 | battle-math | `bm_profile` | Igual ao battle-wordle: `{ name, icon, photo }`; stats (`bm_stats`) e tema (`bm_theme`) em chaves separadas, nunca tocados. |
+| lhama | `lhama_oficial_profile_v3` | `{ name, avatarType, avatarValue, coins, stats, ... }`; nome/avatar do hub (foto vira `avatarType: 'img'`, emoji vira SVG em `avatarType: 'svg'`); moedas, stats, itens e conquistas nunca tocados (merge preserva o perfil existente). |
 
 ---
 
