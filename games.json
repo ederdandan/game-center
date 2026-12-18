@@ -78,6 +78,15 @@
       "online": true
     },
     {
+      "name": "Mahjong de Empurrar",
+      "slug": "mahjong-de-empurrar",
+      "category": "tabuleiro",
+      "image": "../mahjong-de-empurrar/icon-512.png",
+      "color": "#0d4a36",
+      "desc": "Complete seu tabuleiro de 36 peças empurrando colunas: contra o bot, local frente a frente ou online com um amigo.",
+      "online": true
+    },
+    {
       "name": "Olho Vivo",
       "category": "party",
       "desc": "Reflexo e percepção visual: ache o par antes de todo mundo.",

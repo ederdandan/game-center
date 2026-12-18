@@ -69,6 +69,7 @@ const EXISTING = {
   'battle-wordle': { bw_profile: { name: 'Luna', icon: '🌙', photo: null } },
   'battle-math': { bm_profile: { name: 'Luna', icon: '🌙', photo: null } },
   lhama: { lhama_oficial_profile_v3: { name: 'Lhameiro', avatarType: 'svg', avatarValue: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', coins: 250, theme: 'classico-oficial', easyRead: false, visualAid: true, equippedBack: 'back-style-oficial', equippedSkin: 'skin-chullo', equippedTitle: 'Novato da Lhama', unlockedItems: ['back-style-oficial', 'skin-chullo', 'Novato da Lhama'], stats: { played: 12, wins: 4, streak: 2, bestStreak: 3, knockouts: 1, zeroPointWins: 1 }, claimedAchievements: [] } },
+  'mahjong-de-empurrar': { mahjong_empurrar_profile_v1: { name: 'Empurrador', avatar: 'data:image/svg+xml;utf8,peca' } },
   '5-towers': { '5towers_guild_profile_v1': { name: 'Arquiteto', avatar: 'data:image/svg+xml;utf8,torre', coins: 150, theme: 'classico', unlockedCardbacks: ['classic'], equippedCardback: 'classic', unlockedFrames: ['frame-classic'], equippedFrame: 'frame-classic', unlockedMedals: [], lastBonusDate: '2026-12-10' } },
 };
 const ser = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
@@ -350,5 +351,19 @@ test('5-towers: merge nome/avatar, sem tocar em moedas/tema/lojinha; semeia quan
   assert.equal(run('5-towers', { storage: {} }).store['5towers_guild_profile_v1'], undefined);
   // Vindo do hub sem perfil: semeia nome/avatar do hub.
   const d = get(run('5-towers', { url: 'https://ederdandan.github.io/5-towers/#gc_profile=' + encode(HUB), storage: {} }), '5towers_guild_profile_v1');
+  assert.equal(d.name, 'Eder'); assert.ok(d.avatar.includes(encodeURIComponent('🦊')));
+});
+
+test('mahjong-de-empurrar: merge nome/avatar; semeia quando não há perfil', () => {
+  const a = get(fromHub('mahjong-de-empurrar'), 'mahjong_empurrar_profile_v1');
+  assert.equal(a.name, 'Eder');
+  assert.ok(a.avatar.startsWith('data:image/svg+xml'));
+  assert.ok(a.avatar.includes(encodeURIComponent('🦊')));
+  const b = get(fromHub('mahjong-de-empurrar', { ...HUB, p: PHOTO }), 'mahjong_empurrar_profile_v1');
+  assert.equal(b.avatar, PHOTO);
+  const keep = get(run('mahjong-de-empurrar', { storage: { ...ser(EXISTING['mahjong-de-empurrar']), [HUB_KEY]: JSON.stringify(HUB) } }), 'mahjong_empurrar_profile_v1');
+  assert.deepEqual(keep, EXISTING['mahjong-de-empurrar'].mahjong_empurrar_profile_v1);
+  assert.equal(run('mahjong-de-empurrar', { storage: {} }).store.mahjong_empurrar_profile_v1, undefined);
+  const d = get(run('mahjong-de-empurrar', { url: 'https://ederdandan.github.io/mahjong-de-empurrar/#gc_profile=' + encode(HUB), storage: {} }), 'mahjong_empurrar_profile_v1');
   assert.equal(d.name, 'Eder'); assert.ok(d.avatar.includes(encodeURIComponent('🦊')));
 });
