@@ -136,6 +136,7 @@
       color: typeof g.color === 'string' && /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : null,
       desc: typeof g.desc === 'string' ? g.desc.trim().slice(0, 160) : '',
       online: g.online === true,
+      server: g.server === true,
       h: hue(name),
     };
   }
@@ -177,11 +178,12 @@
         game.desc ? h('p', { class: 'desc', text: game.desc }) : null,
         h('div', { class: 'meta' },
           h('span', { class: 'slug', text: '/' + game.slug }),
-          game.online ? h('span', { class: 'badge', text: 'Online' }) : null)),
+          game.online ? h('span', { class: 'badge', text: 'Online' }) : null,
+          game.server ? h('span', { class: 'badge', text: 'Com servidor' }) : null)),
       h('button', { class: 'play', type: 'button', 'aria-label': 'Jogar ' + game.name, onclick: play }, playIcon(), 'Jogar'));
   }
 
-  const matches = (g, q) => !q || fold(g.name + ' ' + g.slug + ' ' + g.desc).includes(q);
+  const matches = (g, q) => !q || fold(g.name + ' ' + g.slug + ' ' + g.desc + (g.server ? ' servidor server' : '')).includes(q);
   const browsing = () => state.filter === 'all' && !state.q.trim();
 
   function renderChips() {

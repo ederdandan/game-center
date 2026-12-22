@@ -49,6 +49,7 @@ const EXISTING = {
   pife: { pife_varanda_profile_v3: { name: 'Pifeiro', avatarId: 'owl', photoDataUrl: null, theme: 'x', wins: 7, games: 9, matchesWon: 2, registered: true } },
   'taco-chaos': { taco_chaos_user: { userId: 'usr_keep', name: 'Taco', avatar: '🌮', stats: { matches: 3, wins: 1, slaps: 9 }, loggedIn: true } },
   ludo: { 'ludo:profile': { name: 'Ludista', avatar: '🐼' } },
+  'ludo-new': { 'ludo-new:profile': { name: 'Ludista Novo', avatar: '🐼' }, 'ludo-new:account': { id: 'acc_keep', secret: 'segredo' } },
   adivinha: { 'adv-name': 'Adivinho' },
   murdoku: { murdoku_v2: { profile: { name: 'Inspetor', icon: '🎩', photo: null, createdAt: 5 }, solved: { a: 1 }, theme: 'noir' } },
   'trinca-oculta': { 'trinca-oculta.profiles.v1': { activeId: 'p1', profiles: [{ id: 'p1', name: 'Trinqueiro', avatar: { type: 'emoji', value: '🙂' }, stats: { played: 4, wins: 2, losses: 2, draws: 0 }, createdAt: 1 }] } },
@@ -165,8 +166,11 @@ test('taco-chaos: preserva userId/stats; cria userId e loggedIn na semeadura', (
   assert.match(b.userId, /^usr_[a-z0-9]+$/); assert.equal(b.loggedIn, true);
 });
 
-test('ludo / adivinha: nome e avatar', () => {
+test('ludo / ludo-new / adivinha: nome e avatar', () => {
   assert.deepEqual(get(fromHub('ludo'), 'ludo:profile'), { name: 'Eder', avatar: '🦊' });
+  const novo = fromHub('ludo-new');
+  assert.deepEqual(get(novo, 'ludo-new:profile'), { name: 'Eder', avatar: '🦊' });
+  assert.deepEqual(get(novo, 'ludo-new:account'), { id: 'acc_keep', secret: 'segredo' }); // conta do servidor intacta
   assert.equal(get(fromHub('adivinha'), 'adv-name'), 'Eder');
   assert.equal(get(seed('adivinha'), 'adv-name'), 'Eder');
 });

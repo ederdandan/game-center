@@ -39,7 +39,7 @@ Ajustes dentro do jogo são permitidos desde que não comprometam a integridade 
 6. **Subir a versão do cache** do service worker do jogo (`sw.js` ou SW inline no `index.html`).
 7. **Checar a sintaxe** dos `<script>` inline com `vm.Script` e confirmar que a ponte é o 1º item do `<head>`.
 8. **Hub.**
-   - Adicionar o jogo no `games.json`: `name`, `slug`, `category` (`cartas`, `tabuleiro`, `party`, `logica` ou `palavras`), `image` relativa (`../<slug>/…`), `color` (theme-color), `desc` curta e `online: true` se houver.
+   - Adicionar o jogo no `games.json`: `name`, `slug`, `category` (`cartas`, `tabuleiro`, `party`, `logica` ou `palavras`), `image` relativa (`../<slug>/…`), `color` (theme-color), `desc` curta e `online: true` se houver. Jogo fora do GitHub Pages (ex.: `ludo-new` no Cloudflare Pages): `url` completa, capa local em `covers/` e `server: true` se o online for com servidor (selos “Online” + “Com servidor”).
    - Adicionar uma linha na tabela 5.4 do `spec.md` e atualizar a Fase 2 do roadmap.
 9. **Publicar.**
    - No jogo: branch `game-center-sso` → commit → push → PR para a `main` → merge com `--delete-branch`. Assim o rollback fica fácil. Se o usuário pedir "direto na main", fazer commit e push na `main`.

@@ -182,6 +182,7 @@ game-center/
 | dobro | `sobrecarga2x_profile` | Avatares são presets SVG: só a foto do hub é aproveitada. |
 | git-flow-game | `git_flow_aventura_v1` | Perfil plano com `created`; avatar vira `picType: 'image'` (foto ou emoji em SVG). |
 | ludo | `ludo:profile` | Aceita qualquer emoji ou foto JPEG. |
+| ludo-new | `ludo-new:profile` | Ludo novo com servidor (`https://ludo-new.pages.dev/`, fora do GitHub Pages): card no `games.json` com `url` completa, capa local `covers/ludo-new.jpg` e `server: true` (selos “Online” + “Com servidor”). Aceita qualquer emoji ou foto JPEG; a conta/ranking do servidor (`ludo-new:account`) nunca é tocada. Ponte já injetada no jogo. |
 | murdoku | `murdoku_v2` (`.profile`) | Não semeia se só existir o legado `murdoku_pwa_v1` (a migração é do próprio jogo). |
 | olho-vivo | — | Sem perfil: a ponte só limpa o hash e expõe `GC_PLAYER`. |
 | pife | `pife_varanda_profile_v3` | Emoji mapeado para `avatarId`; marca `registered: true`. |
@@ -211,7 +212,7 @@ game-center/
 ## 6. Roadmap de Evolução (Próximos Passos)
 
 1. **Fase 1 — Entrega dos Arquivos Base de Produção:** ✅ Entregue com 3 modelos visuais para validação (1 · Arcade Lounge, 2 · Vitrine, 3 · Mesa de Jogos), trocáveis pelo seletor flutuante ou por `?modelo=N`. Depois da escolha, remover o seletor e o CSS dos modelos descartados. Ícones gerados por `tools/gen-icons.mjs`. A cada mudança no shell, subir `VERSION` em `sw.js`. Arquivos: `index.html`, `style.css`, `app.js`, `games.json`, `manifest.webmanifest` e `sw.js` finais para publicação em `https://ederdandan.github.io/game-center/`.
-2. **Fase 2 — Integração nos Repositórios dos Jogos:** ✅ Ponte SSO (5.4) na `main` dos 9 jogos originais (`adivinha`, `dobro`, `ludo`, `murdoku`, `olho-vivo`, `pife`, `snake`, `taco-chaos`, `trinca-oculta`). Lote 2 mergeado via PR: `bandit`, `hitori`, `kakuro`, `murdle`, `pacman`, `palavra-cruzada`, `soroban`, `wordle-catholic` (na `main`). `truco` direto na `main`. Lote 3 via PR: `git-flow-game`, `runaquest`. Lote 4 via PR: `enigma`. Lote 5 via PR: `enigma-rede`. `battle-wordle` direto na `main` (ponte + cache v3). `battle-math` direto na `main` (ponte + PWA v1).
+2. **Fase 2 — Integração nos Repositórios dos Jogos:** ✅ Ponte SSO (5.4) na `main` dos 9 jogos originais (`adivinha`, `dobro`, `ludo`, `murdoku`, `olho-vivo`, `pife`, `snake`, `taco-chaos`, `trinca-oculta`). Lote 2 mergeado via PR: `bandit`, `hitori`, `kakuro`, `murdle`, `pacman`, `palavra-cruzada`, `soroban`, `wordle-catholic` (na `main`). `truco` direto na `main`. Lote 3 via PR: `git-flow-game`, `runaquest`. Lote 4 via PR: `enigma`. Lote 5 via PR: `enigma-rede`. `battle-wordle` direto na `main` (ponte + cache v3). `battle-math` direto na `main` (ponte + PWA v1). `ludo-new` (22/12/2026): jogo com servidor no Cloudflare Pages, card com `url` completa + `server: true` ao lado do Ludo antigo, ponte já no jogo.
 3. **Fase 3 — Assets Visuais:** Adicionar screenshots/capas reais na pasta `game-center/covers/` e ícones PWA (`icon-192.png` e `icon-512.png`).
 4. **Fase 4 — Melhorias Futuras (Opcional):**
    * Botão *"Voltar ao Game Center"* discreto dentro de cada jogo.

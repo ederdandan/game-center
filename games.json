@@ -78,6 +78,17 @@
       "online": true
     },
     {
+      "name": "Ludo New",
+      "slug": "ludo-new",
+      "url": "https://ludo-new.pages.dev/",
+      "category": "tabuleiro",
+      "image": "./covers/ludo-new.jpg",
+      "color": "#0f172a",
+      "desc": "O novo Ludo com servidor online: salas no servidor, ranking e perfil salvos — solo, no mesmo aparelho ou online sem depender de P2P.",
+      "online": true,
+      "server": true
+    },
+    {
       "name": "Mahjong de Empurrar",
       "slug": "mahjong-de-empurrar",
       "category": "tabuleiro",
