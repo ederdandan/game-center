@@ -113,6 +113,15 @@
       "online": true
     },
     {
+      "name": "Estilo Rush: Duel",
+      "slug": "tailor-master-duel",
+      "category": "party",
+      "image": "./covers/estilo-rush.png",
+      "color": "#f97316",
+      "desc": "Duelo de agilidade visual: ache o recorte do molde na estampa e bata a campainha — solo, bot, P2P online e desafio do dia.",
+      "online": true
+    },
+    {
       "name": "Murdoku",
       "category": "logica",
       "image": "../murdoku/icons/icon-512.png",
